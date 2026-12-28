@@ -1,0 +1,21 @@
+id_venta,fecha,producto,categoria,cantidad,precio_unitario
+1,2026-12-01,Taladro,Herramientas,2,49.95
+2,2026-12-01,Pintura blanca,Decoración,3,19.95
+3,2026-12-02,Tornillos,Ferretería,5,2.50
+4,2026-12-02,Martillo,Herramientas,1,12.95
+5,2026-12-03,Maceta,Jardín,4,8.95
+6,2026-12-03,Bombilla LED,Electricidad,6,4.50
+7,2026-12-04,Destornillador,Herramientas,2,7.95
+8,2026-12-04,Brocha,Decoración,3,5.95
+9,2026-12-05,Manguera,Jardín,1,24.95
+10,2026-12-05,Candado,Ferretería,2,9.95
+11,2026-12-06,Enchufe,Electricidad,4,3.95
+12,2026-12-06,Lijadora,Herramientas,1,39.95
+13,2026-12-07,Rodillo,Decoración,2,6.95
+14,2026-12-07,Tijeras de poda,Jardín,3,14.95
+15,2026-12-08,Tuercas,Ferretería,10,1.50
+16,2026-12-08,Alargador,Electricidad,2,15.95
+17,2026-12-09,Taladro,Herramientas,3,49.95
+18,2026-12-09,Pintura blanca,Decoración,2,19.95
+19,2026-12-10,Maceta,Jardín,5,8.95
+20,2026-12-10,Martillo,Herramientas,2,12.95
