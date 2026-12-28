@@ -1,0 +1,17 @@
+# Archivos temporales de Python
+__pycache__/
+*.pyc
+
+# Entornos virtuales
+.venv/
+venv/
+
+# Configuración local
+.vscode/
+.env
+
+# Credenciales de Streamlit
+.streamlit/secrets.toml
+
+# Archivos temporales de las pruebas
+.pytest_cache/
