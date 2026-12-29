@@ -130,3 +130,53 @@ def detectar_ids_repetidos(datos):
     ]
 
     return ids_repetidos
+
+def obtener_registros_validos(datos, registros_incorrectos):
+
+    registros_validos = datos.drop(registros_incorrectos.index)
+
+    return registros_validos
+
+def convertir_tipos(datos):
+
+    datos = datos.copy()
+
+    datos["fecha"] = pd.to_datetime(datos["fecha"], format="%Y-%m-%d")
+
+    datos["cantidad"] = pd.to_numeric(datos["cantidad"]).astype(int)
+
+    datos["precio_unitario"] = pd.to_numeric(datos["precio_unitario"]).astype(float)
+
+    return datos
+
+def limpiar_textos(datos):
+
+    datos = datos.copy()
+
+    datos["producto"] = datos["producto"].astype("string").str.strip()
+
+    datos["categoria"] = datos["categoria"].astype("string").str.strip()
+
+    return datos
+
+def calcular_importes(datos):
+
+    datos = datos.copy()
+
+    datos["importe_total"] = (
+        datos["cantidad"] * datos["precio_unitario"]
+    ).round(2)
+
+    return datos
+
+def calcular_calidad(datos, registros_validos):
+
+    total = len(datos)
+    validos = len(registros_validos)
+
+    if total == 0:
+        return 0
+
+    calidad = (validos / total) * 100
+
+    return round(calidad, 2)

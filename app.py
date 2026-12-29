@@ -10,7 +10,12 @@ from procesamiento import (
     detectar_cantidades_invalidas,
     detectar_precios_invalidos,
     clasificar_errores,
-    detectar_ids_repetidos
+    obtener_registros_validos,
+    convertir_tipos,
+    limpiar_textos,
+    calcular_importes,
+    calcular_calidad
+
 )
 
 st.title("DataFlow")
@@ -103,8 +108,45 @@ if archivo is not None:
 
     st.dataframe(registros_incorrectos)
 
+    # Obtener los registros válidos
+    registros_validos = obtener_registros_validos(datos, registros_incorrectos)
+
+    # Convertir los tipos de datos
+    registros_validos = convertir_tipos(registros_validos)
+
+    # Limpiar los textos
+    registros_validos = limpiar_textos(registros_validos)
+
+    # Calcular los importes
+    registros_validos = calcular_importes(registros_validos)
+
+    st.subheader("Registros válidos")
+    st.write("Total de registros válidos:", len(registros_validos))
+
+    st.dataframe(registros_validos,column_config=
+      {"fecha": st.column_config.DateColumn
+       (
+            "Fecha",
+            format="DD/MM/YYYY"
+        )
+    }
+    )
+
+    # Calcular la calidad de los datos
+    calidad = calcular_calidad(datos, registros_validos)
+
+    st.subheader("Calidad de los datos")
+
+    st.write("Registros analizados:", len(datos))
+    st.write("Registros válidos:", len(registros_validos))
+    st.write("Registros descartados:", len(registros_incorrectos))
+    st.write("Calidad de los datos:", str(calidad) + "%")
+
 else:
     st.info("Sube un archivo para comenzar.")
+
+
+
 
 
 
